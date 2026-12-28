@@ -17,10 +17,10 @@ LDFLAGS    = -ldflags "-s -w"
 all: server client
 
 server:
-	$(GOFLAGS) $(GO) build $(LDFLAGS) -o $(BUILDDIR)/janus-server ./cmd/janus-server
+	$(GOFLAGS) $(GO) build $(LDFLAGS) -o "$(BUILDDIR)/janus-server" ./cmd/janus-server
 
 client:
-	$(GOFLAGS) $(GO) build $(LDFLAGS) -o $(BUILDDIR)/janus-client ./cmd/janus-client
+	$(GOFLAGS) $(GO) build $(LDFLAGS) -o "$(BUILDDIR)/janus-client" ./cmd/janus-client
 
 test:
 	$(GOFLAGS) $(GO) test ./...
@@ -29,12 +29,12 @@ vet:
 	$(GO) vet ./...
 
 install: all
-	install -d $(DESTDIR)$(BINDIR)
-	install -m 0755 $(BUILDDIR)/janus-server $(DESTDIR)$(BINDIR)/janus-server
-	install -m 0755 $(BUILDDIR)/janus-client $(DESTDIR)$(BINDIR)/janus-client
+	install -d "$(DESTDIR)$(BINDIR)"
+	install -m 0755 "$(BUILDDIR)/janus-server" "$(DESTDIR)$(BINDIR)/janus-server"
+	install -m 0755 "$(BUILDDIR)/janus-client" "$(DESTDIR)$(BINDIR)/janus-client"
 
 uninstall:
-	rm -f $(DESTDIR)$(BINDIR)/janus-server $(DESTDIR)$(BINDIR)/janus-client
+	rm -f "$(DESTDIR)$(BINDIR)/janus-server" "$(DESTDIR)$(BINDIR)/janus-client"
 
 # Refresh the vendored module tree (committed for fully offline builds).
 vendor:
@@ -42,4 +42,4 @@ vendor:
 	$(GO) mod vendor
 
 clean:
-	rm -rf $(BUILDDIR)
+	rm -rf "$(BUILDDIR)"
